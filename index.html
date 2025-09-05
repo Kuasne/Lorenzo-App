@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeuApp - Aplicativo Mobile</title>
+    <meta name="description" content="Aplicativo mobile moderno e responsivo">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Meta Tags -->
+     <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiTWV1QXBwIiwic2hvcnRfbmFtZSI6Ik1ldUFwcCIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjZmZmZmZmIiwidGhlbWVfY29sb3IiOiIjNjY3ZWVhIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjNhV1IwYUQwaU1USTRJaUJvWldsbmFIUTlJakV5T0NJZ2RtbGxkMEp2ZUQwaU1DQXdJREV5T0NBeU9EZ2lJSGh0Ykc1elBTSm9kSFJ3T2k4dmQzZDNMbmN6TG05eVp5OHlNREF3TDNOMlp5SStQSEpsWTNRZ2QybGtkR2c5SWpFeU9DSWdhR1ZwWjJoMFBTSXlPRGdpSUhKNFBTSXhOQ0lnWm1sc2JEMGlJell5TjJWbFlTSXZQand2YzNablBnPT0iLCJzaXplcyI6IjEyOHgxMjgiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAyODgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIyODgiIHJ4PSIxNCIgZmlsbD0iIzYyN2VlYSIvPjwvc3ZnPg==">
+    
+    <!-- CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela Inicial -->
+        <div class="screen welcome-screen active" id="welcomeScreen">
+            <div class="app-logo">📱</div>
+            <h1 class="app-title">MeuApp</h1>
+            <p class="app-subtitle">Seu aplicativo mobile moderno</p>
+            <button class="btn" onclick="showScreen('loginScreen')">Começar</button>
+        </div>
+
+        <!-- Tela de Login -->
+        <div class="screen auth-screen" id="loginScreen">
+            <button class="back-btn" onclick="showScreen('welcomeScreen')">←</button>
+            <h2 class="auth-title">Entrar</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" required>
+                    <div class="error-message" id="loginEmailError">Email inválido</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                    <div class="error-message" id="loginPasswordError">Senha deve ter pelo menos 6 caracteres</div>
+                </div>
+                
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label style="display: flex; align-items: center; font-size: 14px; color: #666; cursor: pointer;">
+                        <input type="checkbox" id="rememberMe" style="margin-right: 8px; transform: scale(1.2);">
+                        <span style="flex: 1;">
+                            💾 Lembrar de mim neste dispositivo
+                            <small style="display: block; color: #999; font-size: 12px; margin-top: 2px;">
+                                Seus dados serão salvos permanentemente
+                            </small>
+                        </span>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span class="loading"></span>
+                    Entrar
+                </button>
+            </form>
+            
+            <div id="loginStatus" style="text-align: center; margin-top: 15px; padding: 10px; background: #e8f5e8; border-radius: 8px; color: #2d5a2d; font-size: 14px; display: none;">
+                ✅ Login salvo! Você será conectado automaticamente na próxima vez.
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                Não tem conta? 
+                <a href="#" class="auth-link" onclick="showScreen('registerScreen')">Cadastre-se</a>
+            </p>
+        </div>
+
+        <!-- Tela de Cadastro -->
+        <div class="screen auth-screen" id="registerScreen">
+            <button class="back-btn" onclick="showScreen('loginScreen')">←</button>
+            <h2 class="auth-title">Cadastrar</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">Nome</label>
+                    <input type="text" class="form-input" id="registerName" required>
+                    <div class="error-message" id="registerNameError">Nome é obrigatório</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="registerEmail" required>
+                    <div class="error-message" id="registerEmailError">Email inválido</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="registerPassword" required>
+                    <div class="error-message" id="registerPasswordError">Senha deve ter pelo menos 6 caracteres</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirmar Senha</label>
+                    <input type="password" class="form-input" id="registerConfirmPassword" required>
+                    <div class="error-message" id="registerConfirmPasswordError">Senhas não coincidem</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span class="loading"></span>
+                    Cadastrar
+                </button>
+            </form>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                Já tem conta? 
+                <a href="#" class="auth-link" onclick="showScreen('loginScreen')">Entrar</a>
+            </p>
+        </div>
+
+        <!-- Painel do Usuário -->
+        <div class="screen dashboard-screen" id="dashboardScreen">
+            <div class="header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">👤</div>
+                    <div class="user-name" id="userName">Usuário</div>
+                    <div class="user-email" id="userEmail">usuario@email.com</div>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="daysActive">0</div>
+                    <div class="stat-label">Dias Ativo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div class="stat-label">Tarefas</div>
+                </div>
+            </div>
+            
+            <div class="menu-list">
+                <div class="menu-item" onclick="showScreen('profileScreen')">
+                    <div class="menu-icon">👤</div>
+                    <div class="menu-text">Perfil</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('settingsScreen')">
+                    <div class="menu-icon">⚙️</div>
+                    <div class="menu-text">Configurações</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('kanbanScreen')">
+                    <div class="menu-icon">📋</div>
+                    <div class="menu-text">Kanban</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('statsScreen')">
+                    <div class="menu-icon">📊</div>
+                    <div class="menu-text">Estatísticas</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                <div class="menu-item" onclick="showScreen('supportScreen')">
+                    <div class="menu-icon">💬</div>
+                    <div class="menu-text">Suporte</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+            
+            <button class="logout-btn" onclick="logout()">Sair</button>
+        </div>
+
+        <!-- Tela de Perfil -->
+        <div class="screen dashboard-screen" id="profileScreen">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('dashboardScreen')" style="position: static; color: white; background: rgba(255,255,255,0.2);">←</button>
+                <div class="user-info">
+                    <div class="profile-photo-container">
+                        <div class="user-avatar" id="profileAvatar">👤</div>
+                        <button class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">📷</button>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+                    </div>
+                    <h2 class="kanban-title">Meu Perfil</h2>
+                </div>
+            </div>
+            
+            <form id="profileForm">
+                <div class="form-group">
+                    <label class="form-label">Nome</label>
+                    <input type="text" class="form-input" id="profileName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="profileEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Telefone</label>
+                    <input type="tel" class="form-input" id="profilePhone" placeholder="(11) 99999-9999">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Bio</label>
+                    <textarea class="form-input" id="profileBio" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span class="loading"></span>
+                    Salvar Perfil
+                </button>
+            </form>
+            
+            <div style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Alterar Senha</h3>
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label class="form-label">Senha Atual</label>
+                        <input type="password" class="form-input" id="currentPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Nova Senha</label>
+                        <input type="password" class="form-input" id="newPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Confirmar Nova Senha</label>
+                        <input type="password" class="form-input" id="confirmNewPassword" required>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="background: #fd7e14; color: white; width: 100%;">
+                        <span class="loading"></span>
+                        Alterar Senha
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tela de Configurações -->
+        <div class="screen dashboard-screen" id="settingsScreen">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('dashboardScreen')" style="position: static; color: white; background: rgba(255,255,255,0.2);">←</button>
+                <h2 class="kanban-title">Configurações</h2>
+            </div>
+            
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="menu-icon">🌙</div>
+                    <div class="menu-text">Modo Escuro</div>
+                    <label class="switch">
+                        <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-icon">🔔</div>
+                    <div class="menu-text">Notificações</div>
+                    <label class="switch">
+                        <input type="checkbox" id="notificationsToggle" checked onchange="toggleNotifications()">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="menu-item" onclick="showPrivacySettings()">
+                    <div class="menu-icon">🔒</div>
+                    <div class="menu-text">Privacidade</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                
+                <div class="menu-item" onclick="exportData()">
+                    <div class="menu-icon">📤</div>
+                    <div class="menu-text">Exportar Dados</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                
+                <div class="menu-item" onclick="clearAllData()">
+                    <div class="menu-icon">🗑️</div>
+                    <div class="menu-text">Limpar Dados</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 15px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Sobre o App</h3>
+                <p style="color: #666; font-size: 14px; line-height: 1.5;">
+                    <strong>MeuApp v1.0</strong><br>
+                    Aplicativo mobile moderno com Kanban integrado.<br><br>
+                    Desenvolvido com tecnologias web modernas e otimizado para dispositivos móveis.
+                </p>
+                
+                <button class="download-btn" onclick="downloadAPK()">
+                    📱 Baixar APK do Aplicativo
+                </button>
+                
+                <p style="color: #999; font-size: 12px; text-align: center; margin-top: 10px;">
+                    Instale o app diretamente no seu Android
+                </p>
+            </div>
+        </div>
+
+        <!-- Tela de Estatísticas -->
+        <div class="screen dashboard-screen" id="statsScreen">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('dashboardScreen')" style="position: static; color: white; background: rgba(255,255,255,0.2);">←</button>
+                <h2 class="kanban-title">Estatísticas</h2>
+            </div>
+            
+            <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+                <div class="stat-card">
+                    <div class="stat-number" id="statsTotalTasks">0</div>
+                    <div class="stat-label">Total de Tarefas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statsCompletedTasks">0</div>
+                    <div class="stat-label">Concluídas</div>
+                </div>
+            </div>
+            
+            <div class="stats-grid" style="grid-template-columns: 1fr 1fr 1fr; margin-bottom: 30px;">
+                <div class="stat-card">
+                    <div class="stat-number" id="statsTodoTasks">0</div>
+                    <div class="stat-label">Não Iniciadas</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statsProgressTasks">0</div>
+                    <div class="stat-label">Em Andamento</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statsDoneTasks">0</div>
+                    <div class="stat-label">Finalizadas</div>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 20px; margin-bottom: 20px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Progresso Geral</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p style="text-align: center; margin-top: 10px; color: #666; font-size: 14px;">
+                    <span id="progressText">0% concluído</span>
+                </p>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 20px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Atividade Recente</h3>
+                <div id="recentActivity">
+                    <p style="color: #999; text-align: center; padding: 20px;">Nenhuma atividade recente</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Suporte -->
+        <div class="screen dashboard-screen" id="supportScreen">
+            <div class="header">
+                <button class="back-btn" onclick="showScreen('dashboardScreen')" style="position: static; color: white; background: rgba(255,255,255,0.2);">←</button>
+                <h2 class="kanban-title">Suporte</h2>
+            </div>
+            
+            <div class="menu-list" style="margin-bottom: 30px;">
+                <div class="menu-item" onclick="showFAQ()">
+                    <div class="menu-icon">❓</div>
+                    <div class="menu-text">Perguntas Frequentes</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                
+                <div class="menu-item" onclick="showTutorial()">
+                    <div class="menu-icon">📖</div>
+                    <div class="menu-text">Tutorial</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+                
+                <div class="menu-item" onclick="reportBug()">
+                    <div class="menu-icon">🐛</div>
+                    <div class="menu-text">Reportar Bug</div>
+                    <div class="menu-arrow">→</div>
+                </div>
+            </div>
+            
+            <div style="background: white; border-radius: 15px; padding: 20px;">
+                <h3 style="margin-bottom: 15px; color: #333;">Entre em Contato</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label class="form-label">Assunto</label>
+                        <select class="form-input" id="contactSubject" required>
+                            <option value="">Selecione um assunto</option>
+                            <option value="bug">Reportar Bug</option>
+                            <option value="feature">Sugerir Funcionalidade</option>
+                            <option value="help">Preciso de Ajuda</option>
+                            <option value="other">Outro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Mensagem</label>
+                        <textarea class="form-input" id="contactMessage" rows="4" required placeholder="Descreva sua dúvida ou problema..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span class="loading"></span>
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tela Kanban -->
+        <div class="screen kanban-screen" id="kanbanScreen">
+            <div class="kanban-header">
+                <button class="back-btn" onclick="showScreen('dashboardScreen')" style="position: static; color: white; background: rgba(255,255,255,0.2);">←</button>
+                <h2 class="kanban-title">Kanban Board</h2>
+                <button class="add-task-btn" onclick="openTaskModal()">+ Nova Tarefa</button>
+            </div>
+            
+            <div class="kanban-board">
+                <!-- Coluna Não Iniciado -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <div class="column-indicator todo"></div>
+                        <div class="column-title">NÃO INICIADO</div>
+                        <div class="column-count" id="todoCount">0</div>
+                    </div>
+                    <div class="task-list" id="todoList">
+                        <!-- Tarefas serão inseridas aqui -->
+                    </div>
+                </div>
+                
+                <!-- Coluna Em Andamento -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <div class="column-indicator progress"></div>
+                        <div class="column-title">EM ANDAMENTO</div>
+                        <div class="column-count" id="progressCount">0</div>
+                    </div>
+                    <div class="task-list" id="progressList">
+                        <!-- Tarefas serão inseridas aqui -->
+                    </div>
+                </div>
+                
+                <!-- Coluna Concluído -->
+                <div class="kanban-column">
+                    <div class="column-header">
+                        <div class="column-indicator done"></div>
+                        <div class="column-title">CONCLUÍDO</div>
+                        <div class="column-count" id="doneCount">0</div>
+                    </div>
+                    <div class="task-list" id="doneList">
+                        <!-- Tarefas serão inseridas aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Tarefas -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="taskModalTitle">Nova Tarefa</h3>
+                <button class="close-btn" onclick="closeTaskModal()">×</button>
+            </div>
+            
+            <form id="taskForm">
+                <div class="form-group">
+                    <label class="form-label">Título</label>
+                    <input type="text" class="form-input" id="taskTitle" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Descrição</label>
+                    <textarea class="form-input" id="taskDescription" rows="3" placeholder="Descreva a tarefa..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select class="status-select" id="taskStatus" required>
+                        <option value="todo">Não Iniciado</option>
+                        <option value="progress">Em Andamento</option>
+                        <option value="done">Concluído</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <span class="loading"></span>
+                    <span id="taskSubmitText">Criar Tarefa</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript externo -->
+    <script src="script.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(() => console.log('Service Worker registrado'));
+  }
+</script>
+</body>
+</html>
+
